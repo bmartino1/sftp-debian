@@ -1,7 +1,8 @@
 # ---- Dockerfile (Debian 13 slim, pre-make + version stamp) ----
 FROM debian:forky-slim
 
-LABEL maintainer="bmartino1" \
+LABEL org.opencontainers.image.source="https://github.com/bmartino1/sftp-debian" \
+      maintainer="bmartino1" \
       org.opencontainers.image.title="sftp-fail2ban" \
       org.opencontainers.image.description="Secure SFTP with OpenSSH + Fail2Ban (Debian testing rolling)"
 
@@ -26,6 +27,7 @@ RUN mkdir -p \
 
 # Core packages
 RUN apt-get update && \
+    apt-get upgrade -y && \
     apt-get install -y --no-install-recommends \
       openssh-server openssh-client openssh-sftp-server \
       fail2ban rsyslog \

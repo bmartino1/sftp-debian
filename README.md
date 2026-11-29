@@ -200,3 +200,14 @@ docker compose up -d --build
 
 Review the root [docker-compose.yml](./docker-compose.yml), adjust host paths, and populate `users.conf` before starting. To build without Compose, run `docker build -t sftp2-local .`.
 
+
+
+## Automated GHCR staging images
+
+Linux AMD64 builds run on main pushes, manual requests and the 28th of each month at 09:37 UTC. `latest` and `dev` point to the same tested image. Monthly and manual runs retain dated snapshots and evidence releases; scheduled cleanup protects active images and removes eligible automated history after 365 days. Docker Hub (`bmmbmm01/sftp2`) remains manually managed.
+
+```bash
+docker pull ghcr.io/bmartino1/sftp-debian:latest
+```
+
+See [GHCR maintenance](doc/GHCR.md).
