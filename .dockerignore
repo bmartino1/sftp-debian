@@ -1,0 +1,10 @@
+*
+!Dockerfile
+!entrypoint.sh
+!defaults/
+!defaults/**
+!scripts/
+!scripts/**
+**/*.key
+**/*.pem
+**/.env
